@@ -3,6 +3,22 @@
 本文件记录对外发布的版本。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，
 版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.1.0] - 2026-12-16
+
+### 新增
+
+- **不再对 DSH 设版本上限**：`engines.dsh` 只声明下界 `>=0.1.0-rc.6`，DSH 以后升级（包括预发布版）插件继续加载，不会被版本检查静默停用。
+
+### 修复
+
+- **修复 DSH 0.3.0-rc.2 下插件无法装载**：此前 `peerDependencies` 里的 DSH 包范围只覆盖到 `0.2.x`，导致 0.3.0-rc.2 上被兼容性检查停用。现在 `engines.dsh` 单独决定准入，两个 DSH peer（`@deepseek-ai/dsh-home-paths`、`@deepseek-ai/dsh-typert-protocol`）的范围也改为 `>=0.1.0-rc.6`，去掉上限。
+
+### 测试
+
+- `npm run test:local`：四份预检全部 `ALL PASS`（client 17 / progress 12 / host 22 / skill 18）。
+- 0.3.0-rc.2 本机实测：宿主日志出现 `dsh-job-progress: mounted …` 与技能注册成功；`test/preflight-host.mjs` 通过。
+- 新增 GitHub Actions CI（`.github/workflows/ci.yml`）：ubuntu / windows × Node 22 / 24 跑 client 与 progress 两份预检。
+
 ## [1.0.6] - 2026-11-19
 
 ### 新增
